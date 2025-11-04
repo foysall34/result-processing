@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ student.user.get_full_name }} - {{ semester.name }} Result</title>
+    <style>
+        /* General Layout */
+        body {
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #f0f4ff, #e8ecff);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* 🌟 Navbar Section (Improved + Full Animation) */
+        .navbar {
+            background-color: #f5a656;
+            color: white;
+            height: 65px; /* increased height */
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.15);
+        }
+        .navbar-text {
+            display: inline-block;
+            white-space: nowrap;
+            padding-left: 100%;
+            animation: moveText 20s linear infinite;
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* animation moves across full navbar width */
+        @keyframes moveText {
+            from {
+                transform: translateX(0);
+            }
+            to {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* Container */
+        .container {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 900px;
+            margin: 60px auto;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #f6af58;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+        .header h2 {
+            margin: 0;
+            color: #2e2e2e;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        .header h4 {
+            color: #666;
+            font-weight: 400;
+            margin-top: 5px;
+        }
+
+        /* Info Box */
+        .student-info {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f8f9fc;
+            border-radius: 10px;
+        }
+        .student-info div {
+            width: 48%;
+            color: #333;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th {
+            background: #f59d5d;
+            color: white;
+            padding: 12px;
+            font-size: 15px;
+            letter-spacing: 0.3px;
+        }
+        td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            color: #333;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #eef3ff;
+        }
+
+        /* GPA Box */
+        .gpa-box {
+            margin-top: 30px;
+            text-align: center;
+            background: #fff3e3;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: 600;
+            color: #2e2e2e;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            font-size: 13px;
+            color: #777;
+            margin-top: 40px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .student-info div {
+                width: 100%;
+            }
+            th, td {
+                font-size: 13px;
+                padding: 8px;
+            }
+            .navbar-text {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 🌟 Animated Full Navbar -->
+    <div class="navbar">
+        <div class="navbar-text">
+            DHAKA CITY COLLEGE 🌟 DHAKA CITY COLLEGE 🌟
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h2>Semester Result Summary</h2>
+            <h4>{{ semester.name }}</h4>
+        </div>
+
+        <div class="student-info">
+            <div><strong>Name:</strong> {{ student.user.get_full_name }}</div>
+            <div><strong>Roll:</strong> {{ student.roll }}</div>
+            <div><strong>Department:</strong> {{ student.department.name }}</div>
+            <div><strong>Session:</strong> {{ student.session }}</div>
+        </div>
+
+        <table>
+            <tr>
+                <th>Course</th>
+                <th>Assignment</th>
+                <th>Class Test</th>
+                <th>Midterm</th>
+                <th>Final</th>
+                <th>Total</th>
+                <th>Grade Point</th>
+            </tr>
+            {% for res in results %}
+            <tr>
+                <td>{{ res.course.title }}</td>
+                <td>{{ res.assignment_marks }}</td>
+                <td>{{ res.class_test_marks }}</td>
+                <td>{{ res.mid_marks }}</td>
+                <td>{{ res.final_marks }}</td>
+                <td><strong>{{ res.total_marks }}</strong></td>
+                <td>{{ res.grade_point }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7">No result found for this semester.</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <div class="gpa-box">
+            GPA: {{ gpa }}
+        </div>
+
+        <div class="footer">
+            Generated by Result Processing System © {{ semester.name }}
+        </div>
+    </div>
+
+</body>
+</html>
